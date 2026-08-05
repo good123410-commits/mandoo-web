@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🥟 만두웹 (mandooweb)
 
-## Getting Started
+> **"기획을 시각적으로, 개발은 AI로 완벽하게 — 맹목적인 프롬프트 타이핑의 종말"**
 
-First, run the development server:
+비개발자, 1인 창업자, 기획자들이 AI 코딩 툴(Cursor, Claude Code 등)을 사용할 때 겪는 모호한 프롬프트 한계와 잦은 코드 꼬임 현상을 해결하기 위해, 시각적 블록 배치와 기능 메모를 통해 **AI가 100% 오해 없이 읽을 수 있는 구조화된 명세(Spec)와 보일러플레이트를 원클릭으로 패키징·다운로드**해 주는 AI 에이전트 전용 기획·빌드 플랫폼입니다.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🎯 1. 타겟 유저 (Target Persona)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+* **메인 타겟:**
+  * 코딩 지식은 부족하지만 자신의 아이디어를 웹/앱으로 빠르게 구현하여 비즈니스를 시작하고 싶은 1인 창업자 및 기획자.
+  * AI 코딩 툴(Cursor 등)을 쓰다가 토큰을 낭비하고, 수정 반복 지옥(디버깅 악순환)에 지친 일반 실무자.
+* **서브 타겟:**
+  * 개발 속도를 극대화하기 위해 기획-스펙 정의 단계를 단축하고 싶은 주니어 개발자.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## ⚡ 2. 핵심 기능 (Core Features) - 필수 3대 축
 
-To learn more about Next.js, take a look at the following resources:
+1. **미리캔버스 스타일의 블록형 레이아웃 구성 (Template & Block Builder)**
+   * 복잡한 피그마식 무한 캔버스가 아닌, 정형화된 모듈형 블록(랜딩페이지, 로그인 폼, 대시보드 등)과 검증된 오픈소스/공공 UI 템플릿을 조합하는 인터페이스.
+2. **블록별 기능 메모 및 인프라 연동 설정 (Spec Mapping)**
+   * 각 UI 블록 위에 기능적 메모와 환경 설정(`.env`, API 키 매핑)을 직관적으로 입력할 수 있는 설정 레이어 제공.
+3. **AI 전용 구조화 패키지 내보내기 (Spec Export to AI)**
+   * 사용자가 배치한 레이아웃과 메모를 AI가 즉시 파싱할 수 있는 표준화된 구조(`spec.json` 및 마크다운 명세)와 기본 보일러플레이트 코드를 묶어 **ZIP 파일 다운로드** 또는 프로젝트 세팅 패키지로 제공.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🛠️ 3. 기술 스택 (Tech Stack)
 
-## Deploy on Vercel
+* **프론트엔드 (Frontend):** Next.js, Tailwind CSS, Shadcn UI, 오픈소스 캔버스/그리드 레이아웃 툴킷
+* **백엔드 (Backend):** Next.js API Routes 또는 Node.js 기반 서버
+* **데이터베이스 (DB):** Supabase (유저 정보, 프로젝트 구성 데이터 및 오픈소스 템플릿 메타데이터 저장)
+* **인프라 / 배포:** Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📂 4. 프로젝트 구조 (Project Structure)
+
+```text
+mandooweb/
+ ┣ app/                 (Next.js App Router 페이지 및 탭 구조)
+ ┃  ┣ planning/         (1단계: 스마트 기획 워크시트)
+ ┃  ┣ frontend/         (2단계: 미리캔버스 스타일 레이아웃 빌더)
+ ┃  ┗ backend/          (3단계: 백엔드 스키마 및 환경설정)
+ ┣ docs/                (Cursor AI 연동을 위한 상세 스펙 문서 모음)
+ ┣ public/
+ ┣ package.json
+ ┗ README.md
